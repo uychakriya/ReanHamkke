@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T04:39:32.222Z",
+        "reason": "Figma design (file nokZgCg8ocvs118m7N928K, Learner Dashboard design context) specifies Inter Regular/Bold for all Latin text, with Noto Sans KR for Hangul"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+package dev.reanhamkke.practice;
+
+public enum QuestionType {
+    MULTIPLE_CHOICE, MULTIPLE_SELECT, FILL_IN_BLANK, MATCHING, SENTENCE_ORDERING, LISTENING, READING, WRITING
+}

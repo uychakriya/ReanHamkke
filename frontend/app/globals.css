@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ReanHamkke design tokens — extracted from the Figma file (nokZgCg8ocvs118m7N928K).
+ * Components must use these tokens (via Tailwind classes such as `text-ink`, `bg-brand-soft`)
+ * and never raw hex values.
+ */
+:root {
+  /* Brand palette (Figma) */
+  --rh-ink: #1f4f94; /* headings, primary text on soft surfaces */
+  --rh-text: #3a4356; /* body text */
+  --rh-text-muted: #5b6475; /* secondary text */
+  --rh-link: #3470b0;
+  --rh-brand: #5b9bd5; /* progress fills, focus ring, current-day bar */
+  --rh-brand-soft: #a8d0ef; /* primary buttons, active nav */
+  --rh-sky: #c1e4f3; /* chart bars, correct blocks, card borders */
+  --rh-pale: #e3f1fb; /* tracks, chips, tinted cards */
+  --rh-line: #99c3e4; /* input + illustration strokes */
+  --rh-cream: #fff9e6; /* streak / warning / incorrect surfaces */
+  --rh-cream-line: #f0dfa6;
+  --rh-gold: #e6c566;
+  --rh-amber: #7a4b00; /* text on cream */
+  --rh-surface: #ffffff;
+  --rh-bg-1: #e3f1fb;
+  --rh-bg-2: #eef7fc;
+  --rh-bg-3: #f7fbfe;
+  --rh-danger: #b42318;
+  --rh-danger-soft: #fdecea;
+
+  /* shadcn semantic tokens mapped onto the brand palette */
+  --background: var(--rh-bg-3);
+  --foreground: var(--rh-text);
+  --card: var(--rh-surface);
+  --card-foreground: var(--rh-text);
+  --popover: var(--rh-surface);
+  --popover-foreground: var(--rh-text);
+  --primary: var(--rh-brand-soft);
+  --primary-foreground: var(--rh-ink);
+  --secondary: var(--rh-pale);
+  --secondary-foreground: var(--rh-ink);
+  --muted: var(--rh-pale);
+  --muted-foreground: var(--rh-text-muted);
+  --accent: var(--rh-pale);
+  --accent-foreground: var(--rh-ink);
+  --destructive: var(--rh-danger);
+  --border: var(--rh-sky);
+  --input: var(--rh-brand-soft);
+  --ring: var(--rh-brand);
+  --chart-1: var(--rh-sky);
+  --chart-2: var(--rh-brand-soft);
+  --chart-3: var(--rh-brand);
+  --chart-4: var(--rh-ink);
+  --chart-5: var(--rh-gold);
+  --radius: 0.75rem;
+  --sidebar: var(--rh-surface);
+  --sidebar-foreground: var(--rh-text);
+  --sidebar-primary: var(--rh-brand-soft);
+  --sidebar-primary-foreground: var(--rh-ink);
+  --sidebar-accent: var(--rh-pale);
+  --sidebar-accent-foreground: var(--rh-ink);
+  --sidebar-border: var(--rh-sky);
+  --sidebar-ring: var(--rh-brand);
+
+  --shadow-card: 0 1px 2px rgb(31 79 148 / 0.04);
+  --shadow-float: 0 8px 24px rgb(31 79 148 / 0.16);
+}
+
+/*
+ * Dark mode: the same brand roles on a deep navy base. Only the palette changes; the semantic
+ * tokens above point at these, so every component switches without per-component overrides.
+ * Contrast: text #c6d2e2 and ink #d4e7fb on surface #15233a are well above WCAG AA; primary
+ * buttons pair ink on brand-soft #2c5686 (≈6:1).
+ */
+.dark {
+  --rh-ink: #d4e7fb;
+  --rh-text: #c6d2e2;
+  --rh-text-muted: #93a1b6;
+  --rh-link: #8fc2f1;
+  --rh-brand: #6aa9e3;
+  --rh-brand-soft: #2c5686;
+  --rh-sky: #26425f;
+  --rh-pale: #1b3050;
+  --rh-line: #3f6795;
+  --rh-cream: #2e2816;
+  --rh-cream-line: #5c4b1f;
+  --rh-gold: #d9b64f;
+  --rh-amber: #f0cd7a;
+  --rh-surface: #15233a;
+  --rh-bg-1: #10203a;
+  --rh-bg-2: #0e1b30;
+  --rh-bg-3: #0b1626;
+  --rh-danger: #f2938a;
+  --rh-danger-soft: #3b1e20;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-korean: var(--font-noto-kr), var(--font-inter), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-inter), var(--font-noto-kr), sans-serif;
+
+  /* Brand colours as Tailwind utilities */
+  --color-ink: var(--rh-ink);
+  --color-text: var(--rh-text);
+  --color-text-muted: var(--rh-text-muted);
+  --color-link: var(--rh-link);
+  --color-brand: var(--rh-brand);
+  --color-brand-soft: var(--rh-brand-soft);
+  --color-sky: var(--rh-sky);
+  --color-pale: var(--rh-pale);
+  --color-line: var(--rh-line);
+  --color-cream: var(--rh-cream);
+  --color-cream-line: var(--rh-cream-line);
+  --color-gold: var(--rh-gold);
+  --color-amber: var(--rh-amber);
+  --color-surface: var(--rh-surface);
+  --color-bg-1: var(--rh-bg-1);
+  --color-bg-2: var(--rh-bg-2);
+  --color-bg-3: var(--rh-bg-3);
+  --color-danger: var(--rh-danger);
+  --color-danger-soft: var(--rh-danger-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :lang(ko) {
+    font-family: var(--font-korean);
+    word-break: keep-all;
+  }
+}
+
+@layer utilities {
+  .bg-app-gradient {
+    background-image: linear-gradient(180deg, var(--rh-bg-1) 0%, var(--rh-bg-2) 50%, var(--rh-bg-3) 100%);
+  }
+  .bg-hero-gradient {
+    background-image: linear-gradient(180deg, var(--rh-bg-1) 0%, var(--rh-bg-3) 100%);
+  }
+  .bg-cta-gradient {
+    background-image: linear-gradient(135deg, var(--rh-brand-soft) 0%, var(--rh-sky) 100%);
+  }
+  .focus-ring {
+    @apply outline-none focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-1;
+  }
+}
+
+/*
+ * Landing-page motion. Everything sits behind prefers-reduced-motion: no-preference,
+ * and scroll reveals only hide content once JS has added `.motion-ready` (see RevealOnScroll),
+ * so nothing is ever invisible without JS. Uses the individual `translate`/`scale` properties
+ * so Tailwind's `rotate-*` utilities on the same element keep working.
+ */
+@keyframes rh-rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+@keyframes rh-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes rh-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rh-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-pop-float {
+    animation:
+      rh-pop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      rh-float 6s ease-in-out 1.2s infinite;
+    animation-delay: var(--delay, 0ms), calc(var(--delay, 0ms) + 650ms);
+  }
+
+  .motion-ready [data-reveal] {
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .motion-ready [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

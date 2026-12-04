@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/reanhamkke_test}
+    username: ${DB_USERNAME:macbook}
+    password: ${DB_PASSWORD:}
+  flyway:
+    clean-disabled: false
+  # Tests never send real email, even if backend/.env.local has MAIL_* settings.
+  mail:
+    host: ""
+    username: ""
+    password: ""
+app:
+  scheduling:
+    enabled: false
+  mail:
+    from: ""
+  storage:
+    local-dir: target/test-storage
+  ai:
+    service-url: http://localhost:59999
+  seed:
+    keep-demo-learner-fresh: false
